@@ -8,7 +8,7 @@
 import Foundation
 
 
-struct Eemployee: Codable {
+struct Employee: Codable, Identifiable {
     let id: Int
     let email, firstName, lastName: String
     let avatar: String
@@ -20,3 +20,11 @@ struct Eemployee: Codable {
         case avatar
     }
 }
+
+let sampleData: Employee = Employee(
+    id: 1,
+    email: "carrington.manyuchi@yahoo.co.uk",
+    firstName: "Carrington",
+    lastName: "Manyuchi",
+    avatar: "avatar.png"
+)

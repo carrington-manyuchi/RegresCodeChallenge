@@ -5,14 +5,13 @@
 //  Created by Manyuchi, Carrington C on 2025/10/20.
 //
 
+
 import Foundation
 
-struct Employees: Codable {
-    
+struct Employees: Decodable {
     let page, perPage, total, totalPages: Int?
-    let data: [Eemployee]?
+    let data: [Employee]?
     let support: Support?
-    let meta: Meta
 
     enum CodingKeys: String, CodingKey {
         case page
@@ -20,28 +19,27 @@ struct Employees: Codable {
         case total
         case totalPages = "total_pages"
         case data, support
-        case meta = "_meta"
+    }
+    
+    init() {
+        self.page = nil
+        self.perPage = nil
+        self.total = nil
+        self.totalPages = nil
+        self.data = nil
+        self.support = nil
+    }
+    
+    init(page: Int? = nil, perPage: Int? = nil, total: Int? = nil, totalPages: Int? = nil, data: [Employee]? = nil, support: Support? = nil) {
+        self.page = page
+        self.perPage = perPage
+        self.total = total
+        self.totalPages = totalPages
+        self.data = data
+        self.support = support
     }
 }
 
-struct Meta: Codable {
-    let poweredBy: String
-    let upgradeURL, docsURL, templateGallery: String
-    let message: String
-    let features: [String]
-    let upgradeCta: String
-
-    enum CodingKeys: String, CodingKey {
-        case poweredBy = "powered_by"
-        case upgradeURL = "upgrade_url"
-        case docsURL = "docs_url"
-        case templateGallery = "template_gallery"
-        case message, features
-        case upgradeCta = "upgrade_cta"
-    }
-}
-
-// MARK: - Support
 struct Support: Codable {
     let url: String
     let text: String

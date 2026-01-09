@@ -7,12 +7,12 @@
 
 import Foundation
 
-protocol APICallService {
+protocol NetworkClient {
     var apiKey: String { get }
     func fetchResources<T: Decodable>(url: URL) async -> Result<T, APIError>
 }
 
-extension APICallService {
+extension NetworkClient {
     var apiKey: String {
         return "reqres-free-v1"
     }
@@ -39,12 +39,12 @@ extension APICallService {
             switch httpResponse.statusCode {
             case 200..<300:
                 let decoder = JSONDecoder()
-                decoder.keyDecodingStrategy = .convertFromSnakeCase
                 
                 do {
                     let decodedData = try decoder.decode(T.self, from: data)
                     return .success(decodedData)
                 } catch {
+                    print(error.localizedDescription)
                     return .failure(.decodedError)
                 }
             case 401:
